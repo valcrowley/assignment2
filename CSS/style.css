@@ -1,0 +1,90 @@
+:root{
+  --ink:#141414;
+  --muted:#6b7280;
+  --brand:#ec9cc9;  /* link color */
+  --bg:#ec9cc9;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* Tag selector #1 */
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Header + Nav */
+.site-header{
+  position: sticky; top: 0; z-index: 10;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav{
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0.8rem 1.2rem; max-width: 1100px; margin: 0 auto;
+}
+
+.logo{ font-weight: 800; text-decoration: none; color: var(--ink); }
+
+.nav-list{
+  list-style: none; display: flex; gap: 1rem; padding: 0; margin: 0;
+}
+
+/* REQUIRED: style nav <a> links (color + remove underline) */
+.nav-list a{
+  color: var(--brand);
+  text-decoration: none;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  transition: transform .15s ease, background-color .15s ease;
+}
+
+/* REQUIRED: a:hover effect */
+.nav-list a:hover{
+  background: rgba(124,58,237,.12);
+  transform: translateY(-1px);
+}
+
+/* Headings (Tag selector #2) */
+h1{ font-size: clamp(1.8rem, 2.5vw, 2.4rem); margin: 1.2rem auto; max-width: 1100px; }
+h2, h3{ margin-top: 2rem; }
+
+/* Layout helpers */
+main{ max-width: 1100px; margin: 0 auto; padding: 1rem 1.2rem 2.5rem; }
+
+/* CLASS #1: Card */
+.card{
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 6px 22px rgba(0,0,0,.04);
+}
+
+/* CLASS #2: Muted text */
+.muted{ color: var(--muted); }
+
+/* Links paragraph inside sections */
+.links a{ margin-right: .8rem; }
+
+/* REQUIRED: style the image gallery */
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: .6rem;
+}
+.gallery img{
+  width: 100%; height: 220px; object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Footer */
+.site-footer{
+  border-top: 1px solid #e5e7eb; background: white;
+  padding: 1rem 1.2rem; text-align: center; color: var(--muted);
+}
